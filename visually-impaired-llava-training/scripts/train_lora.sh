@@ -1,0 +1,4 @@
+#!/bin/bash
+echo "=== LLaVA QLoRA Training Start ==="
+accelerate launch     --num_processes=1     --mixed_precision=bf16     llava/train/train_mem.py     --model_name_or_path ./llava-base     --data_path ./llava_data/train.json     --vision_tower openai/clip-vit-large-patch14     --mm_projector_type mlp2x_gelu     --image_folder ./dataset/images     --output_dir ./lora_out     --num_train_epochs 3     --per_device_train_batch_size 1     --gradient_accumulation_steps 8     --learning_rate 2e-4     --lora_enable True     --lora_r 8     --lora_alpha 16     --lora_dropout 0.05     --fp16 True     --bits 4
+echo "=== Training Finished ===" 
